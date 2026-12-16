@@ -13,7 +13,12 @@ work yet. Earlier work isn't itemised here.
 - **Verified.** Built from a clean copy with setuptools 84: wheel and sdist pass `twine check`; the wheel installed
   into a fresh Python 3.12 environment passes all 17 smlibquery tests; its metadata reads `License-Expression: MIT`
   and the wheel carries the LICENSE file.
-- **Not yet.** Python 3.12 only, and no macOS, because `usd-brep` is published only for those. No STEP export.
+- **Publishing.** `.github/workflows/publish-smlibquery.yml` builds, tests and publishes it to PyPI when a tag
+  `smlibquery-v<version>` is pushed, through PyPI Trusted Publishing (no token stored). It needs a one-time pending
+  publisher on pypi.org: project smlibquery, owner ghanemja, repository caddy, workflow publish-smlibquery.yml,
+  environment pypi.
+- **Not yet.** Not on PyPI until that is set up and the tag pushed; the workflow has not run yet. Python 3.12 only,
+  and no macOS, because `usd-brep` is published only for those. No STEP export.
 
 ## README: whiteboards of the four image → CAD test cases
 
