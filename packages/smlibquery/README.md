@@ -91,7 +91,7 @@ every size), imports other than `smlibquery`/`math`, and private or dunder names
 |---|---|
 | `.skin([(z, half_width, bottom, top, taper), ...], exponent=3)` | a smooth body lofted (cubic) through rounded cross-sections along z: car bodies, fuselages, hulls |
 | `.wing(naca, root_chord, tip_chord, span, at=(x, y, z), sweep=, dihedral=, incidence=, twist=, side=±1)` | a NACA 4-digit wing panel lofted between root and tip sections; chord along +z, span along ±x |
-| `.tag("part.role")` | names the part and its faces: side faces `part.role`, flat end faces `part.end`, so a checker (e.g. [caddy](../../README.md)) can measure named geometry such as `hex.flat` |
+| `.tag("part.role")` | names the part and its faces: side faces `part.role`, flat end faces `part.end`, so a checker (e.g. [caddy](https://github.com/ghanemja/caddy)) can measure named geometry such as `hex.flat` |
 
 ## The intermediate representation
 
@@ -110,12 +110,12 @@ STOCK_PATHS`) at the folder. caddy's `tools/import_step.py` does this.
 Python 3.12 (NVIDIA publishes `usd-brep` for Linux x86_64/aarch64 and Windows; no macOS: use Docker there).
 
 ```bash
-pip install ./packages/smlibquery
+pip install smlibquery
 ```
 
-```bash
-pytest packages/smlibquery/tests
-```
+From a checkout of [caddy](https://github.com/ghanemja/caddy): `pip install ./packages/smlibquery[test]`, then
+`pytest packages/smlibquery/tests`.
 
-Apache-2.0 (as usd-brep). Not affiliated with CadQuery or NVIDIA. smlibquery borrows CadQuery's call names for
+MIT. usd-brep, which smlibquery depends on and installs from PyPI, is NVIDIA's and is under Apache-2.0; smlibquery
+contains none of its code. Not affiliated with CadQuery or NVIDIA. smlibquery borrows CadQuery's call names for
 familiarity; it shares no code with CadQuery and does not use OpenCascade.

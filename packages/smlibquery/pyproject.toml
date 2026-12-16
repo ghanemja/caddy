@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,11 +8,29 @@ version = "0.1.0"
 description = "A CadQuery-style API on NVIDIA SMLib (usd-brep): exact B-rep, expressions kept, safe scripts. Not CadQuery."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-license = { text = "Apache-2.0" }
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ghanemja" }]
+keywords = ["cad", "brep", "nurbs", "smlib", "usd", "parametric", "cadquery"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Manufacturing",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
 dependencies = ["usd-brep==1.0.1"]
 
 [project.optional-dependencies]
 test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/ghanemja/caddy/tree/main/packages/smlibquery"
+Repository = "https://github.com/ghanemja/caddy"
+Issues = "https://github.com/ghanemja/caddy/issues"
 
 [tool.setuptools]
 packages = ["smlibquery"]

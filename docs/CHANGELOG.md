@@ -4,6 +4,17 @@ A live record of what changed and why, newest first. Every change adds an entry 
 (see `AGENTS.md`). Each entry says what changed for someone using caddy, what was verified, and what is known not to
 work yet. Earlier work isn't itemised here.
 
+## smlibquery: MIT licence and ready for PyPI
+
+- **What changed.** smlibquery (`packages/smlibquery`) is now MIT-licensed, copyright ghanemja, instead of carrying
+  a copy of NVIDIA's Apache-2.0 licence. It contains no NVIDIA or CadQuery code: usd-brep stays NVIDIA's, under
+  Apache-2.0, installed from PyPI as a dependency. The package metadata now has an SPDX licence, author, project
+  links, classifiers and keywords, and the README's links work outside this repo (no more `../../README.md`).
+- **Verified.** Built from a clean copy with setuptools 84: wheel and sdist pass `twine check`; the wheel installed
+  into a fresh Python 3.12 environment passes all 17 smlibquery tests; its metadata reads `License-Expression: MIT`
+  and the wheel carries the LICENSE file.
+- **Not yet.** Python 3.12 only, and no macOS, because `usd-brep` is published only for those. No STEP export.
+
 ## README: whiteboards of the four image → CAD test cases
 
 - **What changed.** The README shows the whiteboard of each test case under the results table
